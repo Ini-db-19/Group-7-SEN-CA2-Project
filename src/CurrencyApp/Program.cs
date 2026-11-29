@@ -15,12 +15,15 @@ class Program
         {
             ShowMenu();
 
+
+
             string? choice = Console.ReadLine();
 
             switch (choice)
             {
                 case "1":
-                    Console.WriteLine("Convert not built yet.");
+                    string fromCurrency = ReadCurrency("From currency: ");
+                    Console.WriteLine("You selected: " + fromCurrency);
                     break;
 
                 case "2":
@@ -51,4 +54,24 @@ class Program
         Console.WriteLine("4. Exit");
         Console.Write("Choose: ");
     }
+
+    static string ReadCurrency(string prompt)
+    {
+        while (true)
+        {
+            Console.Write(prompt);
+
+            string code = (Console.ReadLine() ?? "").Trim().ToUpper();
+
+            if (validator.ValidateCurrency(code, out string error))
+            {
+                return code;
+            }
+            else
+            {
+                Console.WriteLine(error);
+            }
+        }
+    }
+
 }
