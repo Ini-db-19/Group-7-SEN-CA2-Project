@@ -1,13 +1,11 @@
 ﻿using CurrencyApp.Logic;
-using CurrencyApp.Storage;
+using CurrencyApp.Models;
 
 namespace CurrencyApp;
 
 class Program
 {
-    private static readonly CurrencyConverter converter = new CurrencyConverter();
-    private static readonly InputValidator validator = new InputValidator(converter);
-    private static readonly JsonStorage storage = new JsonStorage();
+    private static readonly ConversionService service = new ConversionService();
 
     static void Main(string[] args)
     {
@@ -15,26 +13,20 @@ class Program
         {
             ShowMenu();
 
-
-
             string? choice = Console.ReadLine();
 
             switch (choice)
             {
                 case "1":
-                    string fromCurrency = ReadCurrency("From currency: ");
-                    Console.WriteLine("You selected: " + fromCurrency);
-
-                    decimal amount = ReadAmount();
-                    Console.WriteLine("Amount entered: " + amount);
+                    DoConversion();
                     break;
 
                 case "2":
-                    Console.WriteLine("View history not built yet.");
+                    DisplayHistory();
                     break;
 
                 case "3":
-                    storage.ClearHistory();
+                    service.ClearHistory();
                     Console.WriteLine("History cleared.");
                     break;
 
@@ -66,7 +58,7 @@ class Program
 
             string code = (Console.ReadLine() ?? "").Trim().ToUpper();
 
-            if (validator.ValidateCurrency(code, out string error))
+            if (service.ValidateCurrency(code, out string error))
             {
                 return code;
             }
@@ -85,7 +77,7 @@ class Program
 
             string input = Console.ReadLine() ?? "";
 
-            if (validator.TryValidateAmount(input, out decimal amount, out string error))
+            if (service.TryValidateAmount(input, out decimal amount, out string error))
             {
                 return amount;
             }
@@ -96,4 +88,46 @@ class Program
         }
     }
 
+    static void DoConversion()
+    {
+        Console.WriteLine("Supported currencies: " + string.Join(", ", service.SupportedCurrencies));
+
+        string fromCurrency;
+        string toCurrency;
+
+        while (true)
+        {
+            fromCurrency = ReadCurrency("From currency: ");
+            toCurrency = ReadCurrency("To currency: ");
+
+            if (service.ValidatePair(fromCurrency, toCurrency, out string error))
+            {
+                break;
+            }
+
+            Console.WriteLine(error);
+        }
+
+        decimal amount = ReadAmount();
+
+        ConversionRecord record = service.Convert(amount, fromCurrency, toCurrency);
+
+        Console.WriteLine($"{record.Amount} {record.FromCurrency} = {record.Result:F2} {record.ToCurrency} (rate {record.Rate:F4})");
+    }
+
+    static void DisplayHistory()
+    {
+        var history = service.GetHistory();
+
+        if (history.Count == 0)
+        {
+            Console.WriteLine("No history yet.");
+            return;
+        }
+
+        foreach (var record in history)
+        {
+            Console.WriteLine($"{record.Timestamp} | {record.Amount} {record.FromCurrency} -> {record.Result:F2} {record.ToCurrency}");
+        }
+    }
 }
