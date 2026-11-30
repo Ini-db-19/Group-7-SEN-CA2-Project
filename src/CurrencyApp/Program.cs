@@ -24,6 +24,9 @@ class Program
                 case "1":
                     string fromCurrency = ReadCurrency("From currency: ");
                     Console.WriteLine("You selected: " + fromCurrency);
+
+                    decimal amount = ReadAmount();
+                    Console.WriteLine("Amount entered: " + amount);
                     break;
 
                 case "2":
@@ -66,6 +69,25 @@ class Program
             if (validator.ValidateCurrency(code, out string error))
             {
                 return code;
+            }
+            else
+            {
+                Console.WriteLine(error);
+            }
+        }
+    }
+
+    static decimal ReadAmount()
+    {
+        while (true)
+        {
+            Console.Write("Amount: ");
+
+            string input = Console.ReadLine() ?? "";
+
+            if (validator.TryValidateAmount(input, out decimal amount, out string error))
+            {
+                return amount;
             }
             else
             {
