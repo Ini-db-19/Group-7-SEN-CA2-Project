@@ -26,8 +26,7 @@ class Program
                     break;
 
                 case "3":
-                    service.ClearHistory();
-                    Console.WriteLine("History cleared.");
+                    ConfirmClearHistory();
                     break;
 
                 case "4":
@@ -128,6 +127,32 @@ class Program
         foreach (var record in history)
         {
             Console.WriteLine($"{record.Timestamp} | {record.Amount} {record.FromCurrency} -> {record.Result:F2} {record.ToCurrency}");
+        }
+    }
+
+    static void ConfirmClearHistory()
+    {
+        while (true)
+        {
+            Console.Write("Clear all history? (y/n): ");
+
+            string answer = (Console.ReadLine() ?? "").Trim().ToLower();
+
+            if (answer == "y")
+            {
+                service.ClearHistory();
+                Console.WriteLine("History cleared.");
+                return;
+            }
+            else if (answer == "n")
+            {
+                Console.WriteLine("Clear cancelled.");
+                return;
+            }
+            else
+            {
+                Console.WriteLine("Please enter y or n.");
+            }
         }
     }
 }
