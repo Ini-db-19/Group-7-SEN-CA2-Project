@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="oWrFAUDF8vYWt20jar-b">
+    <mxGraphModel dx="1187" dy="833" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#1B1F24;" value="Data Flow Diagram - Currency Converter" vertex="1">
+          <mxGeometry height="36" width="600" x="40" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="U" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=14;fillColor=#F2F4F7;strokeColor=#B8C0CC;fontColor=#1B1F24;" value="User" vertex="1">
+          <mxGeometry height="60" width="760" x="40" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="UI" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" value="Console UI&lt;br&gt;&lt;small&gt;Program.cs&lt;/small&gt;" vertex="1">
+          <mxGeometry height="70" width="760" x="40" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="BL" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" value="Business Logic&lt;br&gt;&lt;small&gt;(ConversionService, InputValidator, CurrencyConverter)&lt;/small&gt;" vertex="1">
+          <mxGeometry height="80" width="760" x="40" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="ST" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" value="Data Storage&lt;br&gt;&lt;small&gt;JsonStorage&lt;/small&gt;" vertex="1">
+          <mxGeometry height="70" width="760" x="40" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="DB" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fontSize=14;fillColor=#F3EEFF;strokeColor=#B9A6F0;fontColor=#1B1F24;" value="history.json" vertex="1">
+          <mxGeometry height="60" width="760" x="40" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" edge="1" parent="1" source="U" style="html=1;endArrow=classic;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;exitX=0.2368;exitY=1;exitDx=0;exitDy=0;entryX=0.2368;entryY=0;entryDx=0;entryDy=0;labelPlacement=auto;" target="UI" value="menu choice, currencies, amount">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" edge="1" parent="1" source="UI" style="html=1;endArrow=classic;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;exitX=0.7632;exitY=0;exitDx=0;exitDy=0;entryX=0.7632;entryY=1;entryDx=0;entryDy=0;labelPlacement=auto;" target="U" value="result, history, errors">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" edge="1" parent="1" source="UI" style="html=1;endArrow=classic;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;exitX=0.1842;exitY=1;exitDx=0;exitDy=0;entryX=0.1842;entryY=0;entryDx=0;entryDy=0;labelPlacement=auto;" target="BL" value="raw input">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d4" edge="1" parent="1" source="UI" style="html=1;endArrow=classic;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelPlacement=auto;" target="BL" value="clear request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5" edge="1" parent="1" source="BL" style="html=1;endArrow=classic;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;exitX=0.8158;exitY=0;exitDx=0;exitDy=0;entryX=0.8158;entryY=1;entryDx=0;entryDy=0;labelPlacement=auto;" target="UI" value="result, history list or error message">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d6" edge="1" parent="1" source="BL" style="html=1;endArrow=classic;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;exitX=0.1842;exitY=1;exitDx=0;exitDy=0;entryX=0.1842;entryY=0;entryDx=0;entryDy=0;labelPlacement=auto;" target="ST" value="ConversionRecord">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d7" edge="1" parent="1" source="BL" style="html=1;endArrow=classic;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelPlacement=auto;" target="ST" value="clear request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d8" edge="1" parent="1" source="ST" style="html=1;endArrow=classic;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;exitX=0.8158;exitY=0;exitDx=0;exitDy=0;entryX=0.8158;entryY=1;entryDx=0;entryDy=0;labelPlacement=auto;" target="BL" value="history list">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d9" edge="1" parent="1" source="ST" style="html=1;endArrow=classic;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;exitX=0.3421;exitY=1;exitDx=0;exitDy=0;entryX=0.3421;entryY=0;entryDx=0;entryDy=0;labelPlacement=auto;" target="DB" value="write or read JSON">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d10" edge="1" parent="1" source="DB" style="html=1;endArrow=classic;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;exitX=0.6579;exitY=0;exitDx=0;exitDy=0;entryX=0.6579;entryY=1;entryDx=0;entryDy=0;labelPlacement=auto;" target="ST" value="saved records">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
