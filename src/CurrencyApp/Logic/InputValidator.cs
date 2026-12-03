@@ -29,9 +29,15 @@ public class InputValidator
             return false;
         }
 
-        if (amount <= 0)
+        if (amount < 0.01m)
         {
-            error = "Invalid amount. The amount must be greater than zero.";
+            error = "Invalid amount. The minimum amount is 0.01.";
+            return false;
+        }
+
+        if (amount > 1000000000m)
+        {
+            error = "Invalid amount. The maximum amount is 1,000,000,000.";
             return false;
         }
 
