@@ -51,7 +51,7 @@ src/CurrencyApp/       the application
     Storage/           JsonStorage
 tests/CurrencyApp.Tests/   xUnit unit tests
 docs/                  report documents
-diagrams/              UML and architecture diagrams
+Diagrams/              UML and architecture diagrams
 ```
 
 ## Architecture
